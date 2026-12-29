@@ -91,7 +91,6 @@ def adicionar_item(nome: str, preco: float, carrinho: list[dict] | None = None) 
     carrinho.append({"nome": nome, "preco": preco})
     return carrinho
 
-
 def calcular_total(carrinho: list[dict]) -> float:
     try:
         total = 0.0
@@ -102,23 +101,16 @@ def calcular_total(carrinho: list[dict]) -> float:
         print("Erro: Um item no carrinho não possui a chave 'preco'.")
         return 0.0
 
-
 def aplicar_desconto(total: float) -> float:
     if total >= 100:
         return total * 0.10
     return total
-
 
 carrinho = [
     {"nome": "Forda ka", "preco": 50.0},
     {"nome": "Fiat Uno", "preco": 80.0}, 
     {"nome": "Volkswagen Gol", "preco": 150.0}
 ]
-
-v1 = input("Digite o nome do produto: ")
-v12 = input("Digite o preço do produto: ")
-adicionar_item(v1, float(v12), carrinho)
-total = calcular_total(carrinho) - aplicar_desconto(calcular_total(carrinho))
 
 def adicionar_carrinho(nome: str, preco: str, carrinho: list[dict]) -> list[dict]:
     try:
@@ -129,6 +121,12 @@ def adicionar_carrinho(nome: str, preco: str, carrinho: list[dict]) -> list[dict
     except ValueError as e:
         print(f"Erro ao adicionar item: {e}")
     return carrinho
+
+v1 = input("Digite o nome do produto: ")
+v12 = input("Digite o preço do produto: ")
+
+adicionar_item(v1, float(v12), carrinho)
+total = calcular_total(carrinho) - aplicar_desconto(calcular_total(carrinho))
 
 print("Carrinho atualizado:", carrinho)
 print("Total da compra:", calcular_total(carrinho))
