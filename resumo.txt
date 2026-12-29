@@ -1,0 +1,5 @@
+Resumo do pedido:
+- Cafe: R$20.00
+- Arroz: R$8.00
+- Azeite: R$10.00
+Total: R$38.00
